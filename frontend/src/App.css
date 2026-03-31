@@ -1,0 +1,386 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0d0d0d;
+  color: #f0ede6;
+  font-family: 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: #d4a85a;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #7a7870;
+  font-size: 14px;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.upload-zone {
+  border: 1px dashed #2a2a2a;
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  background: #161616;
+  transition: background 0.2s;
+}
+
+.upload-zone:hover, .upload-zone.dragging {
+  background: #1e1e1e;
+  border-color: #d4a85a;
+}
+
+.upload-icon { font-size: 32px; margin-bottom: 12px; }
+.upload-title { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
+.upload-sub { font-size: 13px; color: #7a7870; }
+
+.preview-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview-img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #2a2a2a;
+}
+
+.change-btn {
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #7a7870;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.change-btn:hover { border-color: #7a7870; color: #f0ede6; }
+
+.analyze-btn {
+  width: 100%;
+  padding: 15px;
+  background: #d4a85a;
+  color: #0d0d0d;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: opacity 0.2s;
+}
+
+.analyze-btn:hover:not(:disabled) { opacity: 0.85; }
+.analyze-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #7a7870;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #2a2a2a;
+  border-top-color: #d4a85a;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 12px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-box {
+  background: rgba(122,42,42,0.15);
+  border: 1px solid #7a2a2a;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #e05050;
+}
+
+/* Result Card */
+.result-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid;
+}
+
+.result-card.fresh { background: rgba(42,122,78,0.12); border-color: #2a7a4e; }
+.result-card.stale { background: rgba(122,42,42,0.12); border-color: #7a2a2a; }
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.result-icon { font-size: 32px; flex-shrink: 0; }
+
+.result-status {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #7a7870;
+  margin-bottom: 4px;
+}
+
+.result-label {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.result-divider {
+  height: 1px;
+  background: #2a2a2a;
+  margin-bottom: 16px;
+}
+
+/* Confidence Meter */
+.meter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.meter-title {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7a7870;
+}
+
+.meter-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.meter-track {
+  height: 10px;
+  background: #2a2a2a;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.meter-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #7a7870;
+  font-family: monospace;
+  width: 100%;
+  padding: 0 2px;
+}
+
+.meter-zones {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 2px;
+  width: 100%;
+  padding: 0 2px;
+}
+
+/* Top 3 Predictions */
+/* Top 3 Predictions */
+.top3-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.top3-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.top3-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+}
+
+.top3-rank {
+  font-size: 11px;
+  color: #4a4845;
+  font-family: monospace;
+  width: 20px;
+}
+
+.top3-icon { font-size: 12px; }
+
+.top3-name {
+  font-size: 13px;
+  color: #f0ede6;
+  text-transform: capitalize;
+}
+
+.top3-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.top3-bar-track {
+  flex: 1;
+  height: 5px;
+  background: #2a2a2a;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.top3-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.top3-conf {
+  font-size: 12px;
+  font-family: monospace;
+  min-width: 42px;
+  text-align: right;
+}
+
+/* Camera */
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #4a4845;
+  font-size: 13px;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #2a2a2a;
+}
+
+.camera-btn {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  color: #f0ede6;
+  font-size: 15px;
+  font-family: 'Segoe UI', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.camera-btn:hover {
+  border-color: #d4a85a;
+  color: #d4a85a;
+}
+
+.camera-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.camera-feed {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #2a2a2a;
+}
+
+.camera-controls {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.capture-btn {
+  flex: 1;
+  padding: 13px;
+  background: #d4a85a;
+  color: #0d0d0d;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: opacity 0.2s;
+}
+
+.capture-btn:hover { opacity: 0.85; }
+
+.cancel-btn {
+  padding: 13px 20px;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #7a7870;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover { border-color: #7a7870; color: #f0ede6; }
+

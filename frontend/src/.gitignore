@@ -1,0 +1,14 @@
+# Python
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+
+# Dataset (too large to upload)
+backend/dataset/
+
+# Node
+frontend/node_modules/
+
+# Misc
+.DS_Store
+*.env
